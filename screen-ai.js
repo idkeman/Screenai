@@ -57,7 +57,6 @@
       <div class="stai-foot">Screen capture starts only after you approve Chrome's sharing prompt. Stop sharing at any time with Chrome's sharing controls.</div>
     </section>`;
   document.body.appendChild(host);
-  panel.classList.add("stai-open");
   const fileInput=document.createElement("input");
   fileInput.id="stai-file-picker";fileInput.type="file";fileInput.multiple=true;
   fileInput.accept=".pdf,.docx,.xlsx,.xls,.csv,.txt,.md,.json,.xml,.html,.log";
