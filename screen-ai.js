@@ -200,9 +200,9 @@
     try{
       let image=null;
       if(stream&&video&&video.videoWidth)image=captureFrame();
-      if(!image&&!attachedDocuments.length&&!attachedImages.length&&!promptField.value.trim())throw new Error("Type a message, attach a file or image, or start screen sharing first.");
+      if(!image&&!attachedDocuments.length&&!attachedImages.length)throw new Error("Start screen sharing or attach a document or image first.");
       setStatus(image?"Capturing screen and preparing files…":"Preparing attached files…");
-      let prompt=panel.querySelector(".stai-prompt").value.trim()||"Analyze the shared screen and attached material. Describe what is visible and help me with the task.";
+      let prompt=panel.querySelector(".stai-prompt").value.trim()||"Analyze the supplied files and answer my question.";
       const documents=[];
       const images=attachedImages.map(item=>item.data);
       if(attachedDocuments.length){
@@ -218,7 +218,7 @@
       let first=0;
       try{const savedNext=localStorage.getItem("stai-next-provider");if(order.includes(savedNext))first=order.indexOf(savedNext);}catch(_){}
       const failures=[];
-      const maxAttempts=requestedProvider==="auto"?order.length:1;
+      const maxAttempts=order.length;
       for(let attempt=0;attempt<maxAttempts;attempt++){
         const provider=order[(first+attempt)%order.length];
         setStatus("Trying "+names[provider]+(attempt?" after the previous provider rejected the request…":"…"));
