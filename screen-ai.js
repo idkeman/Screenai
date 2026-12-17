@@ -9,6 +9,7 @@
   host.innerHTML = `
     <style>
       #stai-panel{position:fixed;inset:0;z-index:2147483000;width:100vw;height:100vh;min-height:100vh;display:flex;flex-direction:column;overflow:hidden;border:0;border-radius:0;background:#101923;color:#eaf2f5;box-shadow:none;font:14px/1.45 system-ui}
+      #stai-panel *{box-sizing:border-box;min-width:0}
       #stai-panel .stai-head{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:20px 28px;background:#172832;border-bottom:1px solid #2b424d}
       #stai-panel .stai-head strong{font-size:24px} #stai-panel .stai-head small{display:block;color:#9ab0bb;font-size:13px;margin-top:3px}
       #stai-panel button{cursor:pointer;font:700 13px system-ui}
@@ -36,7 +37,7 @@
       #stai-panel .stai-foot{display:none}
       @media(max-width:700px){#stai-panel .stai-head{padding:16px}#stai-panel .stai-actions,#stai-panel .stai-status,#stai-panel .stai-auto{padding-left:16px;padding-right:16px}#stai-panel .stai-prompt{width:calc(100% - 32px);margin-left:16px;margin-right:16px}#stai-panel .stai-attachment-row{margin-left:16px;margin-right:16px;flex-direction:column}#stai-panel .stai-answer{margin-left:16px;margin-right:16px}}
     </style>
-    <section id="stai-panel" aria-label="Screen AI floating assistant">
+    <section id="stai-panel" aria-label="Screen AI main menu">
       <div class="stai-head"><div><strong>Screen AI</strong><small>Screen analysis · 10 AI providers with automatic fallback</small></div></div>
             <div class="stai-actions"><button class="stai-btn stai-primary stai-share" type="button">Start screen share</button><button class="stai-btn stai-analyze" type="button">Analyze now</button></div>
       <div class="stai-status" role="status">Attach documents or start screen sharing to begin.</div>
