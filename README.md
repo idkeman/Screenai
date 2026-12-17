@@ -27,7 +27,7 @@ A standalone browser-based AI screen assistant, migrated from the Screen AI impl
 
 - `index.html`: standalone landing page.
 - `screen-ai.js`: complete browser-side Screen AI implementation, including the floating panel, screen capture, chat, file/image handling, provider cycling, and shortcuts.
-- Supabase Edge Function: `smooth-service` at the existing project endpoint. Provider API credentials stay in Supabase secrets and are never placed in this repository.
+- `supabase/functions/smooth-service/index.ts`: source snapshot of the existing deployed Supabase Edge Function (version 34) that routes requests to the providers. Provider API credentials stay in Supabase secrets and are never placed in this repository.
 
 ## Run / deploy
 
